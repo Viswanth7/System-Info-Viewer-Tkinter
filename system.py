@@ -25,7 +25,6 @@ class SystemInfoViewer(tk.Frame):
         except Exception:
             print("Rare: Title label crash")
 
-        # Output Box
         try:
             self.output = tk.Text(self, width=65, height=20, font=("Consolas", 22, "bold"), border=4, relief="solid")
             self.output.pack(pady=20)
@@ -34,7 +33,6 @@ class SystemInfoViewer(tk.Frame):
         except Exception:
             print("Rare: Output box render fail")
 
-        # Buttons
         try:
             btn_frame = tk.Frame(self)
             btn_frame.pack()
@@ -57,7 +55,6 @@ class SystemInfoViewer(tk.Frame):
         report += "🧬 DETAILED SYSTEM REPORT\n"
         report += "-"*40 + "\n"
 
-        # System Name
         try:
             report += f"System Name: {socket.gethostname()}\n"
         except socket.error:
@@ -65,7 +62,6 @@ class SystemInfoViewer(tk.Frame):
         except Exception:
             report += "System Name: Ultra rare failure\n"
 
-        # Processor
         try:
             processor = platform.processor()
             if not processor:
@@ -76,19 +72,16 @@ class SystemInfoViewer(tk.Frame):
         except Exception:
             report += "Processor: Rare failure\n"
 
-        # OS Details
         try:
             report += f"OS: {platform.system()} {platform.release()}\n"
         except Exception:
             report += "OS: Rare failure\n"
 
-        # Version build
         try:
             report += f"Version Build: {platform.version()}\n"
         except Exception:
             report += "Version Build: Rare case fail\n"
 
-        # Architecture
         try:
             arch = platform.architecture()[0]
             report += f"Architecture: {arch}\n\n"
@@ -97,13 +90,11 @@ class SystemInfoViewer(tk.Frame):
         except Exception:
             report += "Architecture: Unknown rare fail\n\n"
 
-        # CPU Usage
         try:
             report += f"CPU Usage: {psutil.cpu_percent()}%\n"
         except Exception:
             report += "CPU Usage: failed rare\n"
-
-        # RAM Usage + Free
+       
         try:
             vm = psutil.virtual_memory()
             report += f"RAM Usage: {vm.percent}% | Free: {round(vm.available/1e9, 2)} GB\n"
@@ -112,7 +103,6 @@ class SystemInfoViewer(tk.Frame):
         except Exception:
             report += "RAM Usage: failed rare\n"
 
-        # Disk Usage + Free
         try:
             d = psutil.disk_usage('/')
             report += f"Disk Usage: {d.percent}% | Free: {round(d.free/1e9, 2)} GB\n"
@@ -121,7 +111,6 @@ class SystemInfoViewer(tk.Frame):
         except Exception:
             report += "Disk Usage: failed ultra rare\n"
 
-        # Battery
         try:
             battery = psutil.sensors_battery()
             if battery is None:
@@ -134,13 +123,11 @@ class SystemInfoViewer(tk.Frame):
         except Exception:
             report += "Battery: Ultra rare fail\n"
 
-        # Python Version
         try:
             report += f"\nPython Version: {platform.python_version()}\n"
         except Exception:
             report += "\nPython Version: Rare fail block\n"
 
-        # IP Check rare block
         try:
             ip = socket.gethostbyname(socket.gethostname())
             report += f"Local IP: {ip}\n"
@@ -149,20 +136,17 @@ class SystemInfoViewer(tk.Frame):
         except Exception:
             report += "Local IP: Unknown rare fail\n"
 
-        # Time
         try:
             report += f"\nCurrent Time: {datetime.datetime.now().strftime('%d %b %Y | %I:%M:%S %p')}\n"
         except Exception:
             report += "Time Fetch: extremely rare fail\n"
 
-        # Uptime rare block
         try:
             uptime = datetime.datetime.now() - datetime.datetime.fromtimestamp(psutil.boot_time())
             report += f"System Uptime: {uptime}\n"
         except Exception:
             report += "Uptime: rare fail\n"
 
-        # Shell test extremely rare
         try:
             out = subprocess.check_output("echo System Running Smooth ✅", shell=True)
             report += f"\nShell Test: {out.decode().strip()}\n"
